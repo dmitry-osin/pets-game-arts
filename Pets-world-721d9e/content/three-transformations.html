@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>Pets · Гусеничка и бабочка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.35 "Segoe UI",sans-serif;background:#f3f5ea;color:#233e34}main{width:min(94%,1560px);padding:clamp(14px,2.4vh,30px) 0 16px;margin:auto}
+h1,h2,h3,p{margin:0}button{background:none;cursor:pointer;border:none;padding:0;color:inherit;font:inherit;touch-action:manipulation}button:focus-visible{outline:3px solid #ca652e;outline-offset:3px}
+.row,.mark,.toggle,.actions,.cropbox,.end{display:flex;align-items:center}.row,.end{justify-content:space-between;gap:12px}.mark{gap:9px;color:#367260;font-size:12px;font-weight:750;letter-spacing:1px}.logo{width:24px}.end{padding-top:15px;flex-wrap:wrap;font-size:13px;color:#527263}.toggle{background:#fffdf7;border:1px solid #d6dfd0;border-radius:24px;padding:4px;gap:4px}
+.toggle button{padding:9px 18px;font-size:15px;font-weight:600;border-radius:22px}.toggle button:hover{background:#e8efe2}.toggle button[aria-pressed=true]{background:#225d4b;color:white}
+h1{font-size:clamp(25px,2.4vw,36px);line-height:1.15;letter-spacing:-.7px;margin:6px 0}
+.intro{color:#567166;font-size:15px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,24px);margin-top:20px}
+article{background:#fffdf8;border:1px solid #dfdfce;border-radius:23px;overflow:hidden;box-shadow:0 6px 12px #253c2b04}
+.head{padding:14px 17px 10px}.head small{font-weight:650;font-size:12px;color:var(--ink);background:var(--pale);padding:5px 10px;border-radius:14px}h2{font-size:clamp(20px,1.6vw,27px);letter-spacing:-.5px}
+.photo{background:#fdf5e9;display:block;width:100%;position:relative;cursor:zoom-in}.photo img{display:block;width:100%;height:auto}.pill{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fffdf6de;color:#345348;position:absolute;right:9px;top:7px}.pill svg{width:18px}.photo:hover .pill{background:#235e4b;color:white}
+.labels{display:grid;grid-template-columns:1fr 24px 1fr;border-bottom:1px solid #eae8df;color:#597063;font-size:14px;font-weight:600;text-align:center;padding:8px 0}.labels span{color:var(--ink)}
+.detail{padding:clamp(10px,1.25vw,19px)}.cropbox{justify-content:space-around;gap:10px;margin-bottom:12px}.crop{display:block;position:relative;overflow:hidden;aspect-ratio:1;width:min(42%,19vh);border-radius:50%;box-shadow:0 0 0 3px var(--pale);background:#fcf4e8}.crop img{position:absolute;height:auto;max-width:none;pointer-events:none}.cropbox svg{width:25px;flex-shrink:0;color:var(--ink)}
+h3{font-size:17px;margin-bottom:4px;color:var(--ink)}.detail p{color:#4b5e55;font-size:15px;min-height:2.7em}.actions{gap:9px}.round{font-size:25px;width:40px;height:40px;border-radius:50%;background:#e9efdf;display:grid;place-items:center}.round:hover{background:#d7e2ca}.controls{padding:12px 19px}.controls strong{font-size:18px}
+dialog{background:#fffcf6;color:inherit;width:min(95vw,150vh,1500px);padding:0;max-height:97dvh;border:0;border-radius:22px}dialog::backdrop{background:#172a23bd}#large{width:100%;display:block}#caption{padding:14px 22px 18px;text-align:center;color:#476356}
+@media(min-width:901px) and (max-height:820px){main{width:min(94%,165vh);padding-top:12px}.grid{margin-top:13px}.head{padding:10px 12px}.detail{padding:12px 15px}.detail p{font-size:14px}.crop{width:min(40%,16vh)}.end{padding-top:9px}}
+@media(max-width:1050px){header.row{align-items:flex-start;flex-direction:column}.head{padding:12px 10px}.head small{font-size:11px;padding:4px 6px}.grid{gap:9px}.detail p{font-size:14px}}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:18px}.toggle{position:sticky;top:0}.detail{padding:15px}.detail p{min-height:0}.head{padding:12px 16px}.crop{width:min(40%,155px)}main{max-width:570px}.toggle button{font-size:14px;padding:8px 14px}.controls{padding:9px 10px}.round{width:32px;height:32px}.controls strong{font-size:15px}.cropbox{max-width:410px;margin:0 auto 15px}}
+</style></head>
+<body><main>
+<header class="row"><div><div class="mark"><svg class="logo" viewBox="0 0 42 32" aria-hidden="true"><path fill="#d87744" d="M20 20Q-5 24 2 3Q13 1 20 20M22 20Q48 24 40 3Q29 1 22 20"/><path fill="#e7ae4b" d="M20 18Q-1 14 8 30Q17 33 20 18M22 18Q42 14 34 30Q25 33 22 18"/><ellipse cx="21" cy="19" rx="3" ry="9" fill="#215e4d"/></svg>PETS &nbsp; / &nbsp; ЛЕСНАЯ СКАЗКА</div>
+<h1>Гусеничка → Бабочка</h1><p class="intro">Что помогает узнать питомца после превращения? Сравните детали под каждой парой.</p></div>
+<div class="toggle" role="group" aria-label="Сравнить детали"><button>Узоры</button><button>Усики</button><button>Мордочки</button></div></header>
+<section class="grid" aria-label="Три пары персонажей" id="cards"></section>
+<div class="end"><span>Нажмите на пару для увеличения. В крупном плане листайте стрелками.</span><span>Superpowers · Локальные эскизы</span></div>
+</main>
+<dialog id="modal" aria-labelledby="name"><div class="row controls"><div class="actions"><button id="prev" class="round" aria-label="Предыдущая пара">‹</button><button id="next" class="round" aria-label="Следующая пара">›</button><strong id="name"></strong></div><button id="close" class="round" aria-label="Закрыть">×</button></div><img id="large" alt=""><p id="caption"></p></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const pets=[
+{title:'Листочек',family:'Лесные',file:'leaf',ink:'#38672e',pale:'#e5f1ce',traits:[
+['Цветы с тремя лепестками','На каждом крыле распустился знакомый кремовый цветок с золотой серединкой.',[612,502,240],[1020,246,242]],
+['Усики-листочки','Сохранились форма листьев и тонкие прожилки. У бабочки листочки шире раскрыты.',[188,192,218],[1250,151,226]],
+['Янтарные глаза','Светлая мордочка, румяные щёчки и тёплый янтарный взгляд остались узнаваемыми.',[250,410,395],[1330,346,361]]]},
+{title:'Звёздочка',family:'Лунные',file:'star',ink:'#65509b',pale:'#f0e7fc',traits:[
+['Золотой полумесяц','Полумесяц с бока гусенички повторяется на обоих верхних крыльях среди звёзд.',[457,559,266],[1033,267,255]],
+['Звёздочки на завитках','Каждый сиреневый усик закручивается в спираль и заканчивается золотой звездой.',[180,204,238],[1207,151,230]],
+['Фиолетовые глаза','Бирюзовый лоб, сиреневые радужки и изогнутые реснички объединяют обе мордочки.',[228,405,360],[1318,350,354]]]},
+{title:'Клубничка',family:'Ягодные',file:'berry',ink:'#aa433d',pale:'#fbe3dd',traits:[
+['Ягодные семечки','Золотистые капельки с красных сегментов складываются в дуги по краям крыльев.',[600,522,223],[1030,272,228]],
+['Ягодки на усиках','На зелёных усиках сохранились маленькие клубнички с листиками и жёлтыми зёрнышками.',[189,176,208],[1215,145,204]],
+['Красный уголок на лбу','Границу красной окраски легко узнать по маленькому уголку между бровями.',[257,406,401],[1322,353,358]]]}
+];
+const arrow='<svg viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11H29M20 2L29 11L20 20"/></svg>';
+const zoom='<span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L21 21M7 10H13M10 7V13"/></svg></span>';
+const src=p=>'/files/'+p.file+'-pair.png';
+function crop(p,[x,y,w]){return '<span class="crop"><img alt="" src="'+src(p)+'" style="width:'+177400/w+'%;left:'+(50-100*x/w)+'%;top:'+(50-100*y/w)+'%"></span>'}
+let current=0,mode=0;
+function compare(index){
+ mode=index;
+ document.querySelectorAll('.toggle button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+ pets.forEach((p,i)=>{
+ const [title,desc,a,b]=p.traits[index];
+ $('trait'+i).innerHTML='<div class="cropbox">'+crop(p,a)+arrow+crop(p,b)+'</div><h3>'+title+'</h3><p>'+desc+'</p>';
+ });
+}
+function inspect(i){
+ current=(i+3)%3;
+ const p=pets[current];$('name').textContent=p.title+' · '+(current+1)+' / 3';
+ $('large').src=src(p);$('large').alt=p.title+' до и после превращения';
+ $('caption').textContent=p.traits[mode][1];if(!$('modal').open)$('modal').showModal()
+}
+pets.forEach((p,i)=>{
+ const card=document.createElement('article');card.style.cssText='--ink:'+p.ink+';--pale:'+p.pale;
+ card.innerHTML='<div class="row head"><h2>'+p.title+'</h2><small>'+p.family+'</small></div><button class="photo" aria-label="Увеличить пару — '+p.title+'"><img width="1774" height="887" src="'+src(p)+'" alt="'+p.title+' до и после превращения">'+zoom+'</button><div class="labels">Гусеничка<span>→</span>Бабочка</div><div class="detail" id="trait'+i+'"></div>';
+ card.querySelector('button').onclick=()=>inspect(i);$('cards').appendChild(card)
+});
+document.querySelectorAll('.toggle button').forEach((el,i)=>el.onclick=()=>compare(i));
+$('next').onclick=()=>inspect(current+1);$('prev').onclick=()=>inspect(current-1);
+$('close').onclick=()=>$('modal').close();
+$('modal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')inspect(current+1);if(e.key==='ArrowLeft')inspect(current-1)});
+compare(0)
+</script></body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои гусенички · Карусель профилей</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#143f3c;background:#fbf6e8;font:16px/1.35 "Segoe UI",sans-serif;--teal:#086760;--ink:#143f3c}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 5% 0%,#d7eedc,transparent 46%),radial-gradient(ellipse at right bottom,#ffe8b6,transparent 50%)}
+
+main{width:min(96vw, max(860px,calc(155vh - 348px)),1620px);margin:auto;padding:2vh 0}
+header,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:750;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--teal);display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:24px}
+h1{font:700 clamp(28px,4.4vh,48px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:4px 0 0}
+header p{font-size:15px;line-height:1.55;color:#40605c;text-align:right;margin:0}
+button{color:inherit;border:0;cursor:pointer;background:transparent;font:inherit;touch-action:manipulation;padding:0}
+button:focus-visible{outline:4px solid #d18b16;outline-offset:3px}
+#frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.65vh,20px);margin:clamp(10px,1.75vh,20px) 0}
+.frame{display:block;text-align:left;background:#fffdf6;padding:6px;border-radius:20px;box-shadow:0 3px 3px #442e0c09,0 6px 23px #57370713;border:1px solid #55422016}
+.frame:hover{box-shadow:0 0 0 3px #308471,0 4px 24px #44301420}
+.scene{width:100%;aspect-ratio:1.6;display:block;overflow:hidden;border-radius:14px;background:#a0d4ed}
+#large .scene{border-radius:0}
+#large .sidekey{cursor:pointer}
+#large .sidekey:hover{filter:brightness(1.09)}
+#large .scene{max-height:calc(100dvh - 145px)}
+#large svg image{pointer-events:none}
+#large .sidekey:focus-visible{outline:4px solid white}
+.frame .scene{pointer-events:none}
+@media(min-width:681px){h1{font-size:clamp(25px,3.8vh,44px)}}
+.row{padding:7px 8px 2px;gap:9px}
+.row b{font-size:clamp(15px,1.9vh,21px);line-height:1.14;flex:1}
+.index{font:700 14px/27px "Segoe UI",sans-serif;background:#daefb0;color:#315218;min-width:27px;text-align:center;border-radius:50%}
+.frame:nth-child(2) .index{background:#ffde86;color:#6b4312}
+.frame:nth-child(3) .index{background:#e8d8ff;color:#603e80}
+.frame:nth-child(4) .index{background:#ccf0eb;color:#086760}
+.zoom{width:19px;height:19px;color:#527768}
+footer{color:#4d625b;font-size:14px}
+dialog{background:#103935;color:#fffbef;padding:0;border:none;border-radius:20px;max-width:98vw;max-height:98dvh;width:min(96vw,calc((100dvh - 150px)*1.6));min-width:min(96vw,550px);overflow:auto}
+dialog::backdrop{background:#062322ee}
+#large{width:100%;max-height:calc(100dvh - 140px);object-fit:contain;display:block;touch-action:pan-y;user-select:none;background:#082a27}
+.tools{padding:10px 15px}
+#caption{font-size:clamp(16px,1.7vw,22px);font-weight:600;flex:1}
+.round{background:#27514e;color:white;border-radius:28px;min-width:44px;height:44px;font:26px/1 "Segoe UI",sans-serif}
+.round:hover{background:#437164}
+#detail{flex:1;font-size:clamp(14px,1.6vh,18px);line-height:1.45;text-align:center;white-space:pre-line}
+#direct{font-size:15px;background:#ffe19c;color:#433119;border-radius:24px;padding:11px 15px;font-weight:650}
+#direct:hover{background:#fff0c9}
+@media(max-width:680px){header,footer{align-items:flex-start;flex-direction:column;gap:5px}header p{text-align:left;font-size:14px}#frames{grid-template-columns:1fr}#direct{display:none}.tools{gap:7px;padding:8px}#detail{font-size:13px}.row b{font-size:17px}#large{max-height:calc(100dvh - 195px)}}
+@media(max-height:790px) and (min-width:681px){main{padding:8px 0}h1{font-size:28px}#frames{margin:8px 0;gap:9px}.row{padding:5px 6px 0}.index{line-height:24px;min-width:24px}.row b{font-size:15px}header p{font-size:14px}}
+</style></head>
+<body><svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff3b7"/><stop offset=".13" stop-color="#ffc940"/><stop offset=".8" stop-color="#f6a11c"/><stop offset="1" stop-color="#d47c15"/></linearGradient>
+<linearGradient id="turq" x2=".18" y2="1"><stop stop-color="#74f2d4"/><stop offset=".21" stop-color="#11c5b7"/><stop offset=".63" stop-color="#00a698"/><stop offset="1" stop-color="#007773"/></linearGradient>
+<linearGradient id="leaf" x2=".33" y2="1"><stop stop-color="#eafc87"/><stop offset=".25" stop-color="#b2de34"/><stop offset=".74" stop-color="#76b019"/><stop offset="1" stop-color="#498019"/></linearGradient>
+<linearGradient id="milk" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".75" stop-color="#fff9dc"/><stop offset="1" stop-color="#ffdfaa"/></linearGradient>
+<radialGradient id="shadow"><stop stop-color="#405507" stop-opacity=".87"/><stop offset=".76" stop-color="#516907" stop-opacity=".44"/><stop offset="1" stop-color="#516907" stop-opacity="0"/></radialGradient>
+<pattern id="felt" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M1 4L5 2M8 6L10 9M6 9L3 11" fill="none" stroke="#fff9df" opacity=".19" stroke-width="1.7" stroke-linecap="round"/></pattern>
+<path id="blade" d="M-94 -24Q-98 -36 -81 -42C-30 -62 62 -98 83 -18C108 75 -13 103 -94 -24Z"/>
+<g id="leafkey" stroke-linejoin="round" stroke-linecap="round">
+<use href="#blade" transform="translate(0 8)" fill="#6d6017" stroke="#805015" stroke-width="13"/>
+<use href="#blade" fill="url(#leaf)" stroke="url(#gold)" stroke-width="14"/>
+<use href="#blade" fill="url(#felt)"/>
+<use href="#blade" transform="scale(.84)" fill="none" stroke="#fcffb7" stroke-width="3.3" stroke-dasharray="7 7"/>
+<path d="M-75 -29L58 21 M-44 -16L-30 -43M-35 -13L-23 23M37 13L51 -19" fill="none" stroke="#528916" opacity=".36" stroke-width="5"/>
+<path d="M15 -27L-20 1L15 31" fill="none" stroke="#446410" stroke-width="25" transform="translate(0 5)"/>
+<path d="M15 -27L-20 1L15 31" fill="none" stroke="url(#milk)" stroke-width="24"/>
+</g>
+<g id="cta">
+<rect x="-174" y="-75" width="348" height="164" rx="82" fill="#9a5410"/>
+<rect x="-174" y="-83" width="348" height="164" rx="82" fill="url(#gold)"/>
+<rect x="-161" y="-70" width="322" height="138" rx="69" fill="url(#turq)" stroke="#0a8067" stroke-width="3"/>
+<rect x="-160" y="-70" width="320" height="137" rx="68" fill="url(#felt)"/>
+<rect x="-150" y="-60" width="300" height="118" rx="59" stroke="#fff0bb" stroke-linecap="round" stroke-dasharray="10 10" stroke-width="4" fill="none"/>
+</g>
+<path id="triangle" d="M-30 -31Q-30 -51 -10 -40L42 -10Q58 0 42 10L-10 40Q-30 51 -30 31Z"/>
+<g id="enter"><use href="#triangle" transform="translate(0 6)" fill="#136b57"/><use href="#triangle" fill="url(#milk)"/><use href="#triangle" fill="url(#felt)"/></g>
+</defs></svg><main><header><div><div class="brand"><svg viewBox="0 0 32 27" aria-hidden="true"><path d="M11 12L9 25Q16 28 23 25L21 12" fill="#d2a35a"/><path d="M1 15C3 -4 28 -4 31 15Q16 20 1 15" fill="#dc6440"/><g fill="#fff5da"><circle cx="9" cy="10" r="2.5"/><circle cx="22" cy="8" r="2.5"/><circle cx="16" cy="4" r="1.7"/></g></svg>Мои гусенички</div>
+<h1>Карусель сказочных полянок</h1></div><p><strong>Четыре детских профиля</strong><br>Нажмите на эскиз для просмотра.</p></header>
+<section id="frames" aria-label="Четыре концепта"></section>
+<footer><span>В крупном плане листайте пальцем или стрелками-листочками.</span><span>Имена в примерах вымышлены.</span></footer>
+</main>
+<dialog id="viewer" aria-labelledby="caption">
+<div class="tools"><strong id="caption" aria-live="polite"></strong><button class="round" id="close" aria-label="Закрыть">×</button></div>
+<div id="large"></div>
+<div class="tools"><button id="prev" class="round" aria-label="Назад">‹</button><div id="detail"></div><button id="next" class="round" aria-label="Вперёд">›</button></div>
+</dialog>
+<script>
+const frames=[["Зайчонок","Волшебное яйцо","В гнёздышке у домика светится яйцо с ромашками.",""],["Лисёнок","Первые дни Листочка","Маленький Листочек играет с яблоком.","Миша"],["Дракончик","Подросшая Клубничка","Вокруг подросшей гусенички порхают первые бабочки.",""],["Единорожка","Волшебная куколка","В украшенном саду на веточке светится куколка.","Соня"]];
+const $=id=>document.getElementById(id);
+const viewer=$('viewer'),src=n=>(location.protocol==='file:'?'./':'/files/')+'glade-'+n+'.png';
+let current=0;
+function scene(i){
+ const index=(i+3)%4, next=(i+1)%4;
+ const [avatar,stage,description,name]=frames[i];
+ const button=name?'<use href="#enter" transform="translate(-94 0) scale(.67)"/><text x="34" y="19" text-anchor="middle" fill="#ffffec" stroke="#086d66" stroke-width="6" paint-order="stroke" font-size="56" font-family="Segoe UI, sans-serif" font-weight="800">'+name+'</text>':'<use href="#enter" transform="translate(-4 0)"/>';
+ const side=(x,dir)=>'<g class="sidekey" transform="translate('+x+' 712) scale('+dir+' 1)"><use href="#leafkey"/><rect x="-123" y="-106" width="246" height="210" fill="transparent" data-step="'+(-dir)+'"/></g>';
+ return '<svg class="scene" viewBox="0 0 1600 1000" role="img" aria-label="'+avatar+'. '+description+'" xmlns="http://www.w3.org/2000/svg">'+
+ '<image href="'+src('bg')+'" width="1600" height="1000" preserveAspectRatio="xMidYMid slice"/>'+
+ '<g opacity=".95" style="filter:saturate(.79) brightness(.98)">'+
+ '<ellipse cx="0" cy="559" rx="305" ry="55" fill="url(#shadow)"/><ellipse cx="1600" cy="559" rx="305" ry="55" fill="url(#shadow)"/>'+
+ '<image href="'+src(index+1)+'" width="596" height="426" x="-302" y="164"/>'+
+ '<image href="'+src(next+1)+'" width="596" height="426" x="1306" y="164"/></g>'+
+ '<ellipse cx="800" cy="716" rx="607" ry="131" fill="url(#shadow)"/>'+
+ '<image href="'+src(i+1)+'" width="1120" height="800" x="240" y="24"/>'+
+ '<g style="filter:drop-shadow(0 6px 5px #51420866)">'+side(143,1)+side(1457,-1)+
+ '<g transform="translate(800 884)"><use href="#cta"/>'+button+'</g></g></svg>'
+}
+function display(i){
+ current=(i+frames.length)%frames.length;
+ const [avatar,stage,description]=frames[current];
+ $('caption').textContent=(current+1)+' / 4 · '+avatar+' · '+stage;
+ $('large').innerHTML=scene(current);
+ $('detail').textContent=description;
+ if(!viewer.open)viewer.showModal();
+}
+frames.forEach(([avatar,stage],i)=>{
+ const b=document.createElement('button');
+ b.className='frame';
+ b.innerHTML=scene(i)+'<span class="row"><span class="index">'+(i+1)+'</span><b>'+avatar+' · '+stage+'</b><svg class="zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10H13M10 7V13"/></svg></span>';
+ b.onclick=()=>display(i);
+ $('frames').appendChild(b);
+});
+$('close').onclick=()=>viewer.close();
+$('prev').onclick=()=>display(current-1);
+$('next').onclick=()=>display(current+1);
+viewer.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')display(current+1);
+ if(e.key==='ArrowLeft')display(current-1);
+});
+let touch=null,touchStep=0;
+$('large').onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ touch=[e.clientX,e.clientY];touchStep=Number(e.target?.dataset?.step||0);
+ $('large').setPointerCapture(e.pointerId)
+};
+$('large').onpointerup=e=>{
+ if(!touch||!e.isPrimary)return;
+ const dx=e.clientX-touch[0],dy=e.clientY-touch[1];
+ touch=null;
+ if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3)display(current+(dx<0?1:-1));
+ else if(Math.abs(dx)+Math.abs(dy)<20&&touchStep)display(current+touchStep)
+};
+$('large').onpointercancel=()=>touch=null;
+</script></body></html>

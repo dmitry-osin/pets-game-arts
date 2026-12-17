@@ -1,0 +1,167 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>Pets · Карта мира</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#253f3b;background:#f8f6ee;font:16px/1.4 "Segoe UI",sans-serif}main{max-width:1510px;margin:auto;padding:22px 4vw}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;transition:background .15s,box-shadow .15s}button:focus-visible{outline:3px solid #ec8a46;outline-offset:3px}
+header,.brand,.row,.tag,.pills,nav,.foot{display:flex;align-items:center}header,.row,.foot{justify-content:space-between}header{margin-bottom:20px}.brand{gap:10px;font-size:23px;font-weight:800;letter-spacing:-1px}.brand span{border-left:1px solid #c9cfc5;font-size:15px;letter-spacing:0;padding-left:16px;margin-left:6px;font-weight:550;color:#60716c}
+.tag,small{font-size:13px;font-weight:600;color:#60716c}.tag{gap:8px}.tag:before{content:'';background:#5e9f71;width:8px;height:8px;border-radius:50%}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,25vw,365px);align-items:start;gap:clamp(20px,2.6vw,42px)}
+.stage{border-radius:26px;overflow:hidden;position:relative;touch-action:pan-y;user-select:none;cursor:grab;box-shadow:0 6px 16px #2b3b310c}svg{display:block;width:100%}.stage:active{cursor:grabbing}.stage svg{pointer-events:none}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:#fffdf0ed;font-size:29px;font-weight:700;width:42px;height:50px;border-radius:22px;box-shadow:0 4px 12px #20373622;line-height:1}.arrow:hover{background:white}.arrow:disabled{opacity:0;pointer-events:none}#prev{left:12px}#next{right:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2vw,32px);letter-spacing:-.7px;margin:0 0 3px}h2{font-size:18px;margin:16px 0 10px}p{color:#576e65;font-size:15px}.row{margin:14px 0 12px}.row strong{font-size:21px}#number{font-variant-numeric:tabular-nums;font-weight:600;color:#627971}nav{gap:8px}nav button{flex:1;min-width:0;font-size:clamp(11px,1vw,14px);font-weight:600}nav svg{border-radius:11px;margin-bottom:6px;border:2px solid #fffdf6}nav button[aria-pressed=true] svg,nav button:hover svg{box-shadow:0 0 0 2.5px #237467}
+.choices{display:grid;gap:7px}.choice{width:100%;text-align:left;display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:16px;border:1.5px solid #dde2d8;background:#fffdf8}.choice[aria-pressed=true]{background:#e5f1e7;border-color:#266f60;box-shadow:inset 0 0 0 .6px #266f60}.choice:hover{border-color:#266f60}.choice b{font-size:15px;display:block}.choice small{display:block;font-weight:400;line-height:1.28;margin-top:3px}.letter{font-weight:700;font-size:16px;flex-shrink:0;border-radius:50%;background:#efeee6;width:32px;height:32px;display:grid;place-items:center}.choice[aria-pressed=true] .letter{background:#236e5c;color:white}
+.swatch{height:36px;width:62px;border-radius:9px;overflow:hidden;flex-shrink:0;display:flex}.swatch i{flex:1}.skin{padding:8px 11px}.skin[aria-pressed=true]:after{content:'✓';margin-left:auto;color:#237467;font-weight:bold}
+.foot{font-size:13px;gap:10px;color:#62776d;margin-top:15px;flex-wrap:wrap}#pick{padding:13px 10px;background:#215f52;color:white;border-radius:14px;width:100%;font-size:15px;font-weight:600;margin-top:16px}#pick:hover{background:#184e43}#note{font-size:13px;text-align:center;padding-top:6px}
+@media(min-width:1050px) and (max-height:850px){main{padding-top:12px;max-width:calc(138vh + 200px)}header{margin-bottom:12px}h2{margin:12px 0 7px}.choice{padding:8px 11px}.skin{padding:6px 10px}#pick{margin-top:12px}}
+@media(max-width:980px){main{padding:14px 3vw}.grid{grid-template-columns:1fr;gap:18px}.choices{grid-template-columns:repeat(3,1fr)}.choice{align-items:start;flex-wrap:wrap}.skin{display:grid}.skin[aria-pressed=true]:after{display:none}.brand span,.tag{font-size:12px}.foot{margin-top:10px}}
+@media(max-width:610px){.tag{display:none}.arrow{width:32px;height:40px}#prev{left:4px}#next{right:4px}.choices{grid-template-columns:1fr}.choice{flex-wrap:nowrap;align-items:center}.skin{display:flex}.foot{font-size:12px}nav{gap:4px}nav button{font-size:10px}.stage{border-radius:16px}.row{margin:7px 0}main{padding:10px}.row strong{font-size:17px}}
+
+#view{position:relative}#view button,.home{position:absolute;border-radius:22%;display:block}
+#view button{transform:translate(-50%,-50%);background:transparent}
+#view button:hover,#view button:focus-visible{outline:4px solid white;box-shadow:0 2px 6px #0002;background:#fff2}
+.home{top:3%;left:2%;width:10%;background:#fffae9;border:3px solid white;box-shadow:0 5px 12px #20322533}
+[hidden]{display:none!important}.home:hover{background:white}
+#stage.map{cursor:default;touch-action:manipulation}.map .arrow{display:none}
+.instructions{border-top:1px solid #d6ddd4;margin-top:22px;padding-top:16px;line-height:1.55}.instructions b{color:#215f52}
+#maps{grid-template-columns:1fr}.choice{flex-wrap:nowrap}.row{margin-bottom:4px}
+#view>svg{background:#e8e7c4}.home svg{pointer-events:none}
+@media(min-width:981px){#stage{box-shadow:0 8px 26px #43392214}}
+@media(max-width:980px) and (min-width:610px){#maps{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main><header><div class="brand"><svg width="40" height="38" viewBox="0 0 40 38" style="width:40px"><path fill="#e48151" d="M19 22Q-6 28 3 6Q14 2 19 22M21 22Q47 27 37 5Q25 4 21 22"/><path fill="#e6af42" d="M20 22Q-1 16 8 33Q17 36 20 22M20 22Q43 17 32 33Q25 36 20 22"/><path d="M20 24Q22 12 14 9M20 25Q18 14 26 9" stroke="#255c4b" fill="none" stroke-width="2"/><ellipse cx="20" cy="22" rx="3" ry="8" fill="#255c4b"/></svg>Pets<span>Лесная сказка</span></div><div class="tag">Superpowers · Локальный эскиз</div></header>
+<div class="grid"><section><div class="stage map" id="stage"><div id="view"></div><button id="home" class="home" aria-label="Карта мира" hidden></button><button class="arrow" id="prev" aria-label="Назад">‹</button><button class="arrow" id="next" aria-label="Вперёд">›</button></div>
+<div class="row"><strong id="current" aria-live="polite"></strong><small id="number"></small></div><p id="tip"></p></section>
+<aside><h1>Карта мира</h1><p>Сравните два способа показать ребёнку все девять мест без подписи.</p>
+<h2>Как найти дорогу?</h2><div class="choices" id="maps"></div>
+<p class="instructions"><b>Попробуйте маленькое путешествие.</b> Найдите кроватку, перелистните спальню до кухни, затем коснитесь грибочка и отправляйтесь прямо к бабочкам.</p>
+<button id="pick"></button><p id="note">Выбор останется в локальном помощнике.</p></aside></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const names={bed:'Спальня',kitchen:'Кухня',art:'Мастерская',ball:'Игровая полянка',rail:'Железная дорога',car:'Автодром',pots:'Огород',orchard:'Фруктовый сад',garden:'Сад бабочек'};
+const ids=Object.keys(names);
+let m=0,s=0,n=0,saved=-1,onMap=true;
+const rep=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join('');
+const skins=[['Лесная сказка','#89d5ea','#fff2c6','#a8d760','#3f9f68','#f56843','#ba4234','#fbb842','#ffe5aa','#9c5935','#5bc3ba','#ffe9b9','#dca66a'],['Зефирный сад','#b8c5fa','#ffe2d8','#a6debd','#579e9d','#ee89ad','#b25486','#ffca62','#fff2da','#976483','#98a1ed','#ffe0e1','#efb396'],['Деревянные игрушки','#96c7c9','#ffedae','#d1d46b','#458374','#308783','#235958','#ea8c42','#f5c984','#8d4735','#df6045','#f5d399','#c48150']];
+function scene(id,prefix,mini=false){
+let [,sky,light,grass,leaf,red,dark,gold,cream,wood,teal,wall,floor]=skins[s],toy=s===2,sweet=s===1;
+const grad=(key,...colors)=>'<linearGradient id="'+prefix+key+'" x2="0" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>',
+url=k=>'url(#'+prefix+k+')',g=(x,y,k,a,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')">'+a+'</g>',
+e=(x,y,w,h,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+f+'"/>',
+b=(x,y,w,h,r,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>',
+p=(d,f='none',c='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>',
+line=(d,c,w)=>p(d,'none',c,w),shade=(x,y,w)=>e(x,y,w,w*.16,'#36282524'),
+star=(x,y,k)=>g(x,y,k,p('M0 -16Q2 -2 12 0Q2 2 0 16Q-2 2 -12 0Q-2 -2 0 -16','#fffdd3')),
+flower=(x,y,k,c)=>g(x,y,k,rep(6,i=>g(0,0,1,e(0,-12,8,13,c),i*60))+e(0,1,8,8,'#e79539')+e(-1,-1,7,6,'#ffe07d')),
+sprig=(x,y,k)=>g(x,y,k,p('M0 0Q-45 -2 -47 -34Q-10 -38 0 0M0 0Q-6 -45 39 -45Q39 -13 0 0',leaf)+p('M0 0Q-13 -32 8 -61Q24 -35 0 0',grass)),
+fruit=(x,y,k,pear=false)=>g(x,y,k,line('M0 -12Q-5 -31 5 -38',wood,5)+p('M1 -28Q15 -48 32 -33Q23 -17 1 -28','#3d9855')+p(pear?'M0 -22C-17 -23 -9 -6 -21 7C-39 42 39 42 21 7C10 -9 16 -22 0 -22':'M0 -17C-34 -33 -30 20 -9 23Q0 21 9 23C29 20 35 -33 0 -17',url(pear?'pear':'apple'))+e(-11,0,4,7,'#fff6caaf')),
+butter=(x,y,k,c,r)=>g(x,y,k,[-1,1].map(a=>'<g transform="scale('+a+' 1)">'+p('M1 1C6 -36 47 -52 38 -18Q36 -4 23 0C43 5 13 43 2 9Z',c,'#fff6d8',3)+e(25,-19,7,8,'#fff4cb')+e(16,10,5,5,'#fff4cb')+line('M0 -7L7 -18','#59405c',2)+'</g>').join('')+e(0,1,4,14,'#5a3d4d'),r);
+const defs='<defs>'+grad('sky',sky,light)+grad('grass',grass,leaf)+grad('bush',grass,leaf)+grad('roof',red,dark)+grad('timber',cream,floor)+grad('floor',floor,cream)+grad('apple','#ff9874','#e43836')+grad('pear','#ffe961','#ec972c')+grad('pet','#e5f77b','#8bcf46','#50a25c')+grad('face','#ddf87a','#9cd853')+grad('water','#41b7c8','#a1e2db')+'</defs>';
+
+const pet=(x,y,k)=>g(x,y,k,shade(0,0,131)+rep(4,i=>g(85-i*36,-24-i*5,1,e(1,19,17,11,'#519352')+e(0,0,26+5*i,25+i*4,url('pet'))+e(9,-9,7,6,'#fff380')+e(-5,-16,4,4,'#fffab9')))+
+e(-23,-4,20,10,'#4e9556')+e(-81,-6,19,11,'#57994d')+
+g(-53,-68,1,line('M-28 -44Q-29 -77 -50 -80M18 -48Q23 -76 38 -83','#45854a',7)+e(-51,-81,11,11,gold)+e(40,-83,11,11,gold)+e(0,0,68,61,'#50984f')+e(-1,-3,67,60,url('face'))+e(-9,9,55,43,'#f3f6ad')+
+[-1,1].map(a=>g(-9+a*25,4,1,e(0,0,12,16,'white')+e(-1,1,9,13,'#362939')+e(-4,-5,4,4,'white')+e(2,6,2,2,'white')+e(a*14,17,10,6,'#ff9b80'))).join('')+
+p('M-21 17Q-10 21 3 16Q0 33 -10 32Q-18 31 -21 17','#733c37')+e(-9,27,6,3,'#ff8988')+e(-10,-43,9,6,'#fff58d')+e(10,-38,5,4,'#fff7b5')+e(-28,-37,5,4,'#fff7b5'),-5));
+const cloud=(x,y,k)=>g(x,y,k,b(-73,0,155,27,14,'#fffbe8')+e(-38,-2,25,23,'#fffbe8')+e(4,-9,34,32,'#fffbe8')+e(44,0,20,19,'#fffbe8'));
+const landscape=b(0,0,960,550,0,url('sky'))+e(698,91,67,67,'#fff9e854')+e(698,91,49,49,'#fff6b8')+cloud(119,87,.9)+cloud(504,69,.65)+cloud(875,123,1)+p('M0 259Q110 111 328 227Q466 85 650 234Q781 131 960 198V455H0','#ffffff5e')+p('M0 214Q143 132 301 263Q483 131 735 254Q873 128 960 192V432H0',leaf)+p('M0 266Q173 175 467 263Q773 170 960 252V550H0',grass)+rep(14,i=>e(i*76,273+18*Math.cos(2*i),65,37+i%3*13,url('bush')))+p('M0 304Q350 262 596 302Q755 274 960 282V550H0',url('grass'))+p('M0 391Q213 312 484 359T960 349V548H0','#ffffff17')+
+rep(mini?12:65,i=>e((i*179)%962,322+(i*91)%213,3+i%6,2,i%2?'#ffffb270':'#2762483d'));
+const fringe=rep(mini?4:11,i=>g(100*i,550+Math.sin(i*12)*13,1,e(0,1,76,23,leaf)+sprig(-6,4,.65+i%3*.17)+(i%3===2?'':flower(15,-22,.54,i%2?cream:'#fffdf1'))));
+const tree=(x,y,k,pears)=>g(x,y,k,shade(0,0,110)+p('M-46 0Q-10 -26 -23 -111L-94 -194L-28 -170L-2 -138L36 -229L67 -189L20 -102Q6 -29 48 -2Q2 12 -46 0',wood)+line('M-9 -32Q3 -88 -6 -139','#ffffff33',7)+
+(toy?p('M-148 -110L-154 -230L-80 -309L12 -337L129 -271L155 -151L67 -104L-9 -80Z',url('bush'),leaf,12):e(3,-187,145,101,leaf)+e(-91,-201,87,83,url('bush'))+e(81,-224,84,95,url('bush'))+e(-24,-273,107,92,url('bush'))+e(-5,-185,103,87,url('bush')))+
+rep(6,i=>fruit([-106,80,-40,1,124,-33][i],[-209,-245,-278,-191,-166,-133][i],.93,pears))+sprig(-39,2,.8)+flower(30,-9,.65,'#fff5ce'));
+const win=(x,y,k)=>g(x,y,k,e(0,0,51,51,wood)+e(0,0,44,44,cream)+e(0,0,36,36,url('sky'))+line('M-34 0H34M0 -34V34',cream,8)+e(-15,-16,8,7,'#ffffffaa'));
+const house=(x,y,k)=>g(x,y,k,shade(0,0,234)+b(-177,-243,355,247,toy?12:66,wood)+b(-170,-242,340,235,toy?8:60,url('timber'))+
+rep(5,i=>b(-159,-168+i*36,320,3,1,'#79431c26'))+
+b(83,-343,51,124,10,wood)+b(76,-350,65,21,6,dark)+
+(toy?p('M-220 -196L-15 -379L219 -196Z',teal,wood,12)+p('M-215 -198L-15 -379L213 -198','none',red,35)+p('M-153 -208L-15 -333L142 -208Z',cream):
+sweet?p('M-215 -184Q-202 -380 -3 -370Q190 -383 220 -184Z',url('roof'),dark,8)+rep(8,i=>e(-188+i*54,-187,30,26,'#fff5e3'))+rep(7,i=>g(-150+i*50,-260+i%2*34,1,b(-6,-18,12,36,6,i%2?gold:cream),i%2?35:-32)):
+p('M-225 -184C-225 -250 -119 -365 -8 -365C116 -365 221 -261 225 -184C229 -133 -220 -129 -225 -184',dark)+p('M-225 -193C-216 -264 -104 -373 -8 -373C112 -373 223 -258 225 -193Q222 -170 0 -190Q-200 -164 -225 -193',url('roof'))+e(-129,-252,33,25,'#ffe9c9')+e(60,-310,29,25,'#ffe9c9')+e(144,-231,20,15,'#ffe9c9')+e(-36,-334,16,11,'#ffe9c9'))+
+win(-13,-249,.76)+p('M-126 -8V-100A57 57 0 0 1 -12 -100V-8Z',teal,wood,10)+line('M-68 -147V-14M-99 -133V-14M-39 -133V-14','#ffffff45',4)+e(-34,-63,10,10,gold)+win(79,-96,.92)+b(23,-57,114,19,8,wood)+rep(4,i=>flower(39+i*28,-60,.57,i%2?'#fff':red))+b(-139,-9,141,18,8,cream)+sprig(-149,7,1)+sprig(145,3,1.3)+flower(-155,-34,.82,gold));
+const pot=(x,y,k,pears)=>g(x,y,k,shade(0,0,62)+p('M-48 -69H48L37 -9Q0 10 -37 -9Z',url('roof'))+b(-54,-75,108,23,8,red)+e(0,-73,52,10,cream)+e(0,-72,45,7,wood)+line('M0 -73Q-18 -127 0 -175',leaf,8)+sprig(1,-86,1.28)+fruit(-24,-129,.9,pears)+fruit(19,-153,1,pears)+flower(6,-32,.55,cream));
+const train=(x,y,k)=>g(x,y,k,shade(-51,4,178)+b(-207,-69,110,54,10,teal)+b(-186,-91,68,27,8,gold)+b(-100,-33,219,16,7,wood)+b(-71,-133,87,102,10,red)+b(-54,-117,52,53,9,light)+b(-82,-146,108,21,9,dark)+b(64,-115,28,44,6,wood)+b(55,-124,46,16,4,gold)+b(5,-88,99,62,18,teal)+b(91,-90,20,66,9,gold)+b(-84,-44,211,22,10,red)+[-181,-124,-36,38,92].map((x,i)=>g(x,-15,i===2?1.3:.9,e(0,0,23,23,wood)+e(0,0,15,15,cream)+e(0,0,8,8,gold))).join(''));
+
+const indoor=b(0,0,960,550,0,wall)+rep(15,i=>b(i*70,0,24,370,0,'#ffffff27'))+
+rep(9,i=>g(i*114,83+(i%2)*52,1,flower(0,0,.75,'#ffffff5e')))+
+b(0,328,960,50,5,wood)+b(0,333,960,35,3,floor)+b(0,372,960,178,0,url('floor'))+rep(6,i=>b(0,375+i*i*7,960,2,1,'#77422522'))+
+win(485,155,2.41)+g(485,161,1,p('M-168 -128H-88Q-85 -51 -125 22L-95 125Q-147 149 -183 117Q-141 21 -168 -128M168 -128H88Q85 -51 125 22L95 125Q147 149 183 117Q141 21 168 -128',teal)+line('M-156 23L-125 20M156 23L125 20',gold,14)+line('M-188 -131H188',wood,12))+
+line('M-2 17Q129 94 305 42M680 33Q850 89 972 22',wood,3)+rep(10,i=>g([42,96,152,208,262,716,768,819,873,926][i], [38,53,60,61,52,43,51,55,54,49][i],1,p('M-20 0L0 39L20 0Z',[red,gold,teal][i%3]),i%5* -7+14))+
+e(486,451,337,72,'#783c2923')+e(486,444,337,72,teal)+e(486,443,315,62,cream)+e(486,443,300,55,teal);
+const bed=(x,y,k)=>g(x,y,k,shade(0,0,195)+b(-178,-215,55,220,27,wood)+b(-140,-116,295,75,22,cream)+b(-176,-76,362,49,10,wood)+
+g(-78,-125,1,b(-72,-32,122,60,26,'#fff9e8'),-17)+b(-40,-132,201,97,30,url('roof'))+rep(4,i=>star(-17+i*48,-95+i%2*20,.85))+b(-42,-130,34,101,12,cream)+b(142,-139,46,142,21,wood)+e(-151,-217,26,26,gold)+e(164,-143,23,23,gold));
+const table=(x,y,k)=>g(x,y,k,shade(0,0,157)+[-105,72].map(l=>b(l,-121,35,122,10,wood)).join('')+b(-154,-145,308,46,22,wood)+b(-154,-149,308,30,15,floor)+e(-41,-138,79,16,'#fff6df')+fruit(-69,-171,1.3)+fruit(-17,-177,1.3,true)+e(119,-177,23,24,teal)+e(121,-177,12,13,cream)+b(54,-213,61,75,12,teal)+e(84,-210,30,9,'white')+e(84,-210,23,6,sky)+p('M85 -194Q60 -161 85 -157Q110 -161 85 -194','#fff8d2'));
+const easel=g(216,396,1,line('M-99 0L0 -288L99 0',wood,21)+b(-116,-252,232,193,10,floor)+b(-108,-244,216,176,6,'#fff9ed')+butter(-16,-156,1.55,red,-12)+star(79,-192,1.3)+flower(66,-112,.97,gold)+b(-134,-74,268,22,9,wood)+rep(3,i=>b(-99+i*36,-90,26,16,5,[teal,red,gold][i])));
+const ball=(x,y,k)=>g(x,y,k,shade(0,51,55)+e(0,0,55,55,cream)+p('M-55 0A55 55 0 0 1 0 -55Q-11 -7 -55 0M55 0A55 55 0 0 1 0 55Q11 7 55 0',red)+p('M0 -55A55 55 0 0 1 55 0Q15 -4 0 -55M0 55A55 55 0 0 1 -55 0Q-15 4 0 55',gold)+e(-19,-28,12,9,'#ffffffa6'));
+const lamp=g(769,380,1,shade(0,0,85)+b(-65,-113,130,113,12,wood)+b(-55,-102,110,73,11,floor)+e(0,-68,11,11,cream)+b(-8,-219,16,110,6,teal)+e(0,-117,39,9,teal)+p('M-70 -173L-42 -259H42L70 -173Z',gold)+star(0,-211,1.5));
+const can=(x,y,k)=>g(x,y,k,shade(0,0,77)+e(59,-55,40,43,teal)+e(59,-55,26,29,grass)+p('M-41 -8L-118 -101L-36 -53',teal)+line('M-134 -89L-103 -117',gold,15)+b(-56,-90,114,89,21,teal)+e(0,-86,51,12,'#377685')+flower(0,-44,1,cream));
+const track=p('M-8 393Q412 268 968 371','none',wood,27)+p('M-8 393Q412 268 968 371','none',floor,17)+'<path d="M-8 393Q412 268 968 371" stroke="'+wood+'" stroke-width="26" fill="none" stroke-dasharray="6 19"/>';
+
+const car=(x,y,k)=>g(x,y,k,shade(0,0,143)+p('M-110 -28L-75 -100Q-58 -140 7 -132Q62 -132 89 -68L124 -58L135 -16H-127Z',gold,wood,6)+p('M-59 -72Q-44 -129 2 -114V-72Z M15 -115Q54 -113 66 -72H15Z',url('sky'),wood,4)+b(-137,-63,278,50,21,red)+e(117,-45,15,12,cream)+[-78,79].map(a=>e(a,-17,32,32,'#443037')+e(a,-17,19,19,cream)+e(a,-17,9,9,teal)).join('')+star(0,-39,1.35));
+let art='';
+const path='M345 186C420 180 409 97 513 97S824 34 815 159S766 275 720 275S419 208 461 356S625 446 814 454';
+const icons=[bed(0,49,.445),table(0,48,.46),g(-83,-94,.385,easel),ball(0,0,1.04),train(29,38,.575),car(0,32,.59),pot(-36,55,.56,true)+can(41,58,.51),tree(0,60,.364,false)+fruit(59,47,.87,true),flower(-43,30,.97,cream)+butter(6,-6,1.58,'#9256cb',-19)+butter(57,28,.62,red,20)];
+if(id==='homeIcon')return '<svg viewBox="-246 -404 492 460">'+defs+house(0,0,.92)+'</svg>';
+if(id==='map'){
+ art= b(0,0,960,550,0,url('grass'))+rep(60,i=>e(i*137%960,i*31%550,6,3,'#fffac657'));
+ if(m===0){
+ art+=line(path,'#c89e5e',46)+line(path,'#f9d895',37)+rep(15,i=>e(i*71,0,65,21+i%4*11,url('bush')))+rep(13,i=>g(390+i*51,i%2?513:34,.5,flower(0,0,1,i%3?'#fff8d4':gold)))+
+ b(49,77,312,464,67,wood)+b(60,77,290,450,59,url('timber'))+b(60,88,290,35,13,dark)+
+ p('M13 131C17 61 113 8 207 8S392 57 398 131Q204 101 13 131Z',url('roof'),dark,7)+
+ e(95,81,27,17,cream)+e(278,48,21,15,cream)+e(335,84,17,12,cream)+win(194,64,.77)+sprig(41,531,1.1)+sprig(338,540,1.05)+flower(363,507,.8,gold)+
+ rep(6,i=>g([376,633,937,380,627,917][i],[215,170,208,402,349,385][i],.76,sprig(0,0,1)+flower(1,-34,1,i%2?'#fff7e2':red)));
+ }else art+=b(0,0,960,550,0,'#1b63582b');
+ art+=coords[m].map(([x,y],i)=>{
+ const interior=i<3;
+ const active=i===n;
+ const frame=m?b(-148,-83,296,166,21,active?'#145e52':'#fff7e3')+b(-141,-76,282,152,16,interior?wall:url('sky'))+b(-140,19,280,56,15,interior?floor:grass)+
+ (interior?win(-96,-35,.42)+win(96,-35,.42):cloud(-84,-44,.35)+e(100,-46,17,17,'#fff2a1')+sprig(104,48,.58)+flower(-97,36,.67,'#fffbe6')):
+ interior?b(-136,-61,272,124,23,active?'#145e52':wood)+b(-131,-56,262,114,19,wall)+b(-128,36,256,20,8,floor):
+ e(0,10,124,71,'#3763374a')+e(0,4,123,72,active?'#145e52':'#fff6ca')+e(0,4,117,66,i===8?url('water'):'#d5eb86')+sprig(86,30,.48)+flower(-82,24,.52,'white');
+ return g(x,y,1,frame+g(0,0,m?1.06:interior?.85:.96,icons[i])+(active?g(m?114:interior?106:86,m?-48:-40,1,e(0,0,28,28,'#175a4f')+e(0,0,24,24,'#fcfff0')+pet(4,13,.193)):''))}).join('')+(!m?fringe:'');
+}else switch(id){
+case 'bed':art=indoor+bed(236,410,1.05)+lamp+pet(521,482,1.4);break;
+case 'kitchen':art=indoor+table(285,429,1.4)+b(656,204,245,21,9,wood)+rep(3,i=>b(671+i*78,119,54,83,12,[teal,gold,red][i])+b(669+i*78,114,58,18,8,wood)+flower(699+i*78,156,.65,cream))+pet(632,472,1.43);break;
+case 'art':art=indoor+easel+b(662,326,23,95,9,wood)+b(835,326,23,95,9,wood)+b(642,300,234,30,9,cream)+rep(5,i=>g(664+i*44,302,1,b(-16,-49,32,61,6,[teal,gold,red,leaf,dark][i])+b(-19,-50,38,10,4,wood)))+b(645,326,225,17,6,wood)+pet(502,468,1.3);break;
+case 'ball':art=landscape+tree(895,340,.79,true)+house(229,318,.69)+fringe+ball(649,394,1.49)+pet(365,462,1.32);break;
+case 'rail':art=landscape+house(166,306,.58)+tree(885,325,.74,true)+track+train(560,350,1.16)+fringe+pet(467,495,1.15);break;
+case 'car':art=landscape+house(225,302,.56)+tree(924,346,.92,false)+line('M-80 420Q522 247 1066 417','#716a59',111)+'<path d="M-80 420Q522 247 1066 417" fill="none" stroke="#fff1d2" stroke-width="8" stroke-dasharray="31 25"/>'+car(608,351,1.12)+fringe+pet(359,484,1.27);break;
+case 'pots':art=landscape+house(702,300,.65)+pot(143,389,1.1,true)+pot(306,400,.95,false)+pot(743,395,.95,true)+can(837,468,1.1)+fringe+pet(508,486,1.32);break;
+case 'orchard':art=landscape+tree(197,407,1.02,false)+tree(766,397,.99,true)+fruit(207,456,1.28)+fruit(715,460,1.2,true)+fringe+pet(494,480,1.34);break;
+case 'garden':art=landscape+tree(-52,338,.9,true)+tree(985,319,.84,false)+e(625,378,287,59,cream)+e(625,375,275,52,url('water'))+rep(4,i=>e(576+73*i,372+i%2*27,31,9,leaf)+flower(579+73*i,368+i%2*26,.57,'#ffb1c6'))+
+rep(10,i=>g(i<5?28+i*61:717+(i-5)*59,460+27*Math.sin(i),1,line('M0 0Q29 -107 0 -157',leaf,8)+sprig(4,-37,1)+flower(0,-158,1.12,[red,cream,gold][i%3])))+
+rep(6,i=>butter([132,336,515,663,808,408][i],[134,230,115,280,164,335][i],[1.3,1.15,1.33,.82,1,.71][i],['#9265de',red,'#329ddd','#ef7596','#f88b27','#9668cf'][i],i%2?24:-23))+fringe+pet(482,487,.9);break}
+return '<svg viewBox="0 0 960 550" role="img" aria-label="'+(names[id]||'Карта мира')+'">'+defs+art+'</svg>'
+}
+
+const coords=[[[205,190],[205,321],[205,452],[506,94],[798,94],[776,268],[490,265],[539,439],[821,442]],ids.map((_,i)=>[166+314*(i%3),96+179*Math.floor(i/3)])];
+const options=[['A','Грибочек в разрезе','Три комнаты внутри домика. Тропинка соединяет площадки и сады.'],['B','Девять окошек','Одинаковые крупные картинки стоят в порядке перелистывания.']];
+$('home').innerHTML=scene('homeIcon','h');
+function draw(){
+ $('stage').className='stage'+(onMap?' map':'');
+ $('home').hidden=onMap;
+ $('view').innerHTML=scene(onMap?'map':ids[n],'v');
+ if(onMap)coords[m].forEach(([x,y],i)=>{
+ const btn=document.createElement('button');btn.setAttribute('aria-label',names[ids[i]]);btn.title=names[ids[i]];
+ btn.style.cssText='left:'+x/9.6+'%;top:'+y/5.5+'%;width:'+(m?30.9:i<3?28.2:25.5)+'%;height:'+(m?30:i<3?22.5:26.3)+'%';
+ btn.onclick=()=>{n=i;onMap=false;draw()};$('view').appendChild(btn);
+ });
+ $('prev').disabled=onMap||n===0;$('next').disabled=onMap||n===8;
+ $('current').textContent=onMap?options[m][1]:names[ids[n]];
+ $('number').textContent=onMap?'9 локаций':(n+1)+' / 9';
+ $('tip').textContent=onMap?'Нажмите на картинку, чтобы заглянуть внутрь. Гусеничка отмечает текущее место.':'Листайте влево и вправо. Грибочек в верхнем углу открывает карту.';
+ Array.from($('maps').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===m));
+ $('pick').textContent=(saved===m?'Выбрано · ':'Выбрать карту ')+options[m][0]+' · '+options[m][1];
+ $('note').textContent=saved===-1?'Выбор останется в локальном помощнике.':'Ваш выбор — '+options[saved][1];
+}
+options.forEach(([a,t,d],i)=>{const el=document.createElement('button');el.className='choice';el.innerHTML='<span class="letter">'+a+'</span><span><b>'+t+'</b><small>'+d+'</small></span>';el.onclick=()=>{m=i;onMap=true;draw()};$('maps').appendChild(el)});
+$('pick').onclick=()=>{saved=m;window.brainstorm.send({type:'choice',choice:options[m][0],map:options[m][1]});draw()};
+$('home').onclick=()=>{onMap=true;draw()};
+function step(dir){if(onMap||n+dir<0||n+dir>8)return;n+=dir;draw()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')$('home').onclick()});
+let down=null;
+$('stage').onpointerdown=e=>{if(onMap||!e.isPrimary||e.button!==0||e.target.closest('button'))return;down=[e.clientX,e.clientY];$('stage').setPointerCapture(e.pointerId)};
+$('stage').onpointerup=e=>{if(!down||!e.isPrimary)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1)};
+$('stage').onpointercancel=()=>down=null;
+draw();
+</script></body></html>

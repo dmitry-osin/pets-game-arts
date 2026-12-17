@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>Pets · Как растёт Листочек</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#253f36;background:#f4f5ea;font:16px/1.35 "Segoe UI",sans-serif}h1,h2,h3,p{margin:0}
+main{width:min(94%,1500px,151vh);margin:auto;padding:18px 0}
+header,.row,.heading,.buttons,.brand,.foot,.play{display:flex;align-items:center;gap:12px}
+header,.row,.foot{justify-content:space-between}
+.brand{font-size:12px;font-weight:750;color:#37745a;letter-spacing:1.6px;gap:8px}.brand svg{width:24px}
+h1{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.8px;line-height:1.12;margin-top:5px}
+button{color:inherit;background:none;font:inherit;cursor:pointer;border:none;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ca652e;outline-offset:3px}
+.play,.primary{background:#215d49;color:white;border-radius:26px;padding:12px 21px;font-weight:600;font-size:15px;justify-content:center}
+.play:hover,.primary:hover{background:#164331}.play svg{width:15px}
+.heading{margin:17px 0 10px}.heading::after{content:'';flex:1;background:#d7decd;height:1px}
+h2{font-size:19px;letter-spacing:-.35px}.heading span{font-size:13px;font-weight:600;color:#5e7461}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(9px,1vw,17px)}
+#change{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fffcf6;border:1px solid #e6dfd0;border-radius:20px;overflow:hidden;text-align:left;position:relative;display:flex;flex-direction:column;box-shadow:0 4px 10px #55523005}
+.card:hover{box-shadow:0 0 0 2px #5f8c64}
+.crop{width:100%;aspect-ratio:1;display:block;position:relative;overflow:hidden;background:#fcf4e8}
+.crop img{display:block;width:200%;max-width:none;position:absolute;top:var(--y);left:var(--x);height:auto;pointer-events:none;user-select:none}
+.number{display:grid;place-items:center;position:absolute;left:9px;top:9px;z-index:1;border-radius:50%;width:26px;height:26px;background:#fffcf4ec;color:#355540;font-weight:650;font-size:13px;box-shadow:0 1px 5px #36372010}
+.label{display:block;padding:9px 13px 12px;width:100%;flex:1}
+.label b{display:block;font-size:clamp(15px,1.3vw,19px);font-weight:680;letter-spacing:-.2px}
+.label small{font-size:14px;display:block;color:#567065;margin-top:2px}
+.foot{font-size:13px;color:#577064;margin-top:15px;flex-wrap:wrap}
+dialog{background:#fffaf0;color:inherit;width:min(94vw,1080px,134dvh);max-height:96dvh;border:0;border-radius:26px;padding:0;box-shadow:0 20px 70px #171e1d36}dialog::backdrop{background:#142c24c4}
+.focus{display:grid;grid-template-columns:58% 42%;align-items:center}.details{padding:42px clamp(22px,3vw,42px) 25px}
+.round{width:38px;height:38px;border-radius:50%;background:#e8eddc;display:grid;place-items:center;font-size:24px;line-height:1}.round:hover{background:#dae6c9}
+#close{position:absolute;right:14px;top:14px;z-index:1}
+#chapter{color:#387354;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+h3{font-size:clamp(24px,2.8vw,40px);margin:7px 0 13px;line-height:1.1;letter-spacing:-.8px}
+#caption{font-size:clamp(16px,1.3vw,20px);color:#445e50;line-height:1.5}
+#dots{margin:24px 0 16px;display:flex;gap:4px}#dots button{height:27px;flex:1;display:grid;align-items:center}
+#dots button:after{content:'';height:5px;background:#dce1ce;border-radius:4px}#dots button[aria-current=true]:after{background:#2b7c58}#dots button:hover:after{background:#df9947}
+#focusArt{touch-action:pan-y;cursor:grab}#focusArt:active{cursor:grabbing}.buttons{gap:7px}.primary{padding:10px 16px}.controls{flex-wrap:wrap}
+@media(min-width:1000px) and (max-height:860px){main{padding-top:12px;width:min(95%,141vh)}.heading{margin:10px 0 6px}.label{padding:7px 10px}.label small{font-size:13px}.foot{margin-top:9px}h1{font-size:28px}h2{font-size:17px}}
+@media(max-width:980px){main{width:95%}.label{padding:7px 8px}.label small{font-size:13px}.number{width:22px;height:22px;left:6px;top:6px;font-size:12px}.focus{grid-template-columns:52% 48%}}
+@media(max-width:760px){header{flex-wrap:wrap}.heading{flex-wrap:wrap;gap:5px}.heading:after{display:none}.heading span{width:100%}.grid,#change{grid-template-columns:repeat(2,minmax(0,1fr))}#growth .card:first-child{grid-column:span 2;display:grid;grid-template-columns:42% 58%;align-items:center}#growth .card:first-child .label{align-content:center}.card{border-radius:15px}.focus{display:block}dialog{width:min(92vw,500px)}.details{padding:16px 21px 20px}#dots{margin:9px 0}#focusArt{max-width:min(100%,52dvh);margin:auto}h3{margin:5px 0 8px}.play{font-size:14px;padding:10px 16px}.foot{gap:6px}}
+</style></head>
+<body><main>
+<header><div><div class="brand"><svg viewBox="0 0 30 25" aria-hidden="true"><path d="M13 21C-3 23 -2 6 1 4Q16 3 13 21" fill="#87ab45"/><path d="M15 20Q12 1 29 1Q33 18 15 20" fill="#397c58"/><path d="M14 24Q14 15 24 7M14 23L5 10" stroke="#f4f5ea" fill="none" stroke-width="1.7"/></svg>PETS &nbsp; / &nbsp; ЛЕСНАЯ СКАЗКА</div><h1>Как растёт Листочек</h1></div>
+<button id="play" class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1L15 8L2 15Z"/></svg>Смотреть с начала</button></header>
+<div class="heading"><h2>От яйца до взрослой гусенички</h2><span>Четыре возраста в одном масштабе</span></div>
+<section class="grid" id="growth" aria-label="Яйцо и четыре возраста"></section>
+<div class="heading"><h2>Превращение в бабочку</h2><span>После десятого игрового дня</span></div>
+<section class="grid" id="change" aria-label="Куколка, ночь, рассвет и бабочка"></section>
+<div class="foot"><span>Нажмите на любой кадр, чтобы рассмотреть детали. Листайте стрелками или пальцем.</span><span>Superpowers · Эскизы персонажа</span></div>
+</main>
+<dialog id="modal" aria-labelledby="name">
+<button id="close" class="round" aria-label="Закрыть">×</button>
+<div class="focus"><div id="focusArt"></div>
+<div class="details"><div id="chapter"></div><h3 id="name"></h3><p id="caption"></p>
+<div id="dots" aria-label="Кадры"></div>
+<div class="row controls"><div class="buttons"><button class="round" id="prev" aria-label="Назад">‹</button><button class="round" id="next" aria-label="Вперёд">›</button></div><button id="auto" class="primary">Слайд-шоу</button></div>
+</div></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const frames=[
+['Яйцо','На зелёном листе','Под скорлупкой','На скорлупке два кремовых цветочка с золотой серединкой. Позже мы узнаем их на крыльях бабочки.','cycle-shells',0,0],
+['День 1','Малышка','Дни 1–2','Гусеничка только что вылупилась. Из-за короткого тельца голова кажется огромной. На крошечных усиках уже видны два листика.','cycle-ages',0,0],
+['День 3','Подрастающая','Дни 3–5','Тельце вытянулось, усики подросли. На боку проступил ряд круглых кремовых точек.','cycle-ages',1,0],
+['День 6','Подросшая','Дни 6–8','На месте точек появились маленькие трёхлепестковые цветы. Спинка мягко изгибается, а на усиках разворачиваются широкие листья.','cycle-ages',0,1],
+['День 10','Взрослая','Дни 9–10','Гусеничка стала пухленькой. Цветы на боках теперь крупнее, а серединки ярче. Вечером ребёнок поможет ей выбрать веточку.','cycle-ages',1,1],
+['Куколка','Вечер на веточке','Превращение','На выбранной веточке висит зелёная куколка. Она похожа на свёрнутый лист. На оболочке видны знакомые цветочки.','cycle-shells',1,0],
+['Волшебная ночь','Силуэт под оболочкой','После заката','Вокруг мерцают светлячки. Через тонкую оболочку просвечивает тёплый свет, и внутри уже можно разглядеть силуэт крыльев.','cycle-magic',0,0],
+['На рассвете','Первые движения крыльев','Пробуждение','Ребёнок бережно касается куколки. Оболочка раскрывается, и Листочек впервые расправляет крылышки.','cycle-magic',1,0],
+['Бабочка','Первый полёт','В саду бабочек','Янтарные глаза, улыбка и усики-листочки остались прежними. А четыре цветочка со спинки теперь украшают четыре крыла.','leaf-pair',1,0]
+];
+function art(i){const [title,note,period,text,file,x,y]=frames[i];return '<span class="crop" style="--x:'+(-100*x)+'%;--y:'+(-100*y)+'%"><img draggable="false" alt="'+title+' · '+note+'" src="/files/'+file+'.png"></span>'}
+let current=0,timer=null;
+function pause(){clearInterval(timer);timer=null;$('auto').textContent=current===8?'Сначала':'Слайд-шоу'}
+function show(i){
+ current=(i+frames.length)%frames.length;
+ const [title,note,period,text]=frames[current];$('focusArt').innerHTML=art(current);
+ $('chapter').textContent=period+'  ·  '+(current+1)+' / 9';
+ $('name').textContent=current>0&&current<5?note:title;$('caption').textContent=text;
+ Array.from($('dots').children).forEach((el,j)=>el.setAttribute('aria-current',String(current===j)));
+ if(!$('modal').open)$('modal').showModal();
+ if(current===8||timer===null)pause()
+}
+function move(i){pause();show(i)}
+function start(){if(current===8)show(0);pause();timer=setInterval(()=>show(current+1),4300);$('auto').textContent='Пауза'}
+frames.forEach(([title,note],i)=>{
+ const btn=document.createElement('button');btn.className='card';btn.innerHTML='<span class="number">'+(i+1)+'</span>'+art(i)+'<span class="label"><b>'+title+'</b><small>'+note+'</small></span>';btn.onclick=()=>move(i);$(i<5?'growth':'change').appendChild(btn);
+ const dot=document.createElement('button');dot.setAttribute('aria-label',title);dot.title=title;dot.onclick=()=>move(i);$('dots').appendChild(dot)
+});
+$('prev').onclick=()=>move(current-1);$('next').onclick=()=>move(current+1);
+$('close').onclick=()=>{$('modal').close();pause()};$('modal').addEventListener('close',pause);
+$('play').onclick=()=>{move(0);start()};$('auto').onclick=()=>timer===null?start():pause();
+$('modal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(current+1);if(e.key==='ArrowLeft')move(current-1)});
+let down=null;
+$('focusArt').onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;down=[e.clientX,e.clientY];$('focusArt').setPointerCapture(e.pointerId)};
+$('focusArt').onpointerup=e=>{if(!down||!e.isPrimary)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3)move(current+(dx<0?1:-1))};
+$('focusArt').onpointercancel=()=>down=null;
+</script></body></html>

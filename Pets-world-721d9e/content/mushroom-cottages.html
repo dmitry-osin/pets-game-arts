@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>Pets · Три домика Листочка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233e34;background:#f4f5ea;font:16px/1.35 "Segoe UI",sans-serif}h1,h2,p{margin:0}
+main{width:min(95%,1750px);padding:clamp(14px,2.7vh,32px) 0 16px;margin:auto}
+header,.brand,.row,.switch,.controls,.foot,.nav{display:flex;align-items:center;gap:12px}
+header,.row,.controls,.foot{justify-content:space-between}
+.brand{font-size:12px;color:#367260;font-weight:750;letter-spacing:1.6px;gap:8px}.brand svg{width:24px}
+h1{font-size:clamp(25px,2.3vw,37px);letter-spacing:-.7px;line-height:1.15;margin:5px 0}
+.intro,footer,.blurb{color:#587064;font-size:15px}
+button{color:inherit;background:none;font:inherit;cursor:pointer;border:none;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ca652e;outline-offset:3px}.switch{border:1px solid #d6dfd0;border-radius:26px;padding:4px;gap:3px;background:#fffdf7;flex-shrink:0}
+.switch button,.choose{padding:9px 16px;font-weight:600;font-size:14px;border-radius:22px}
+.switch button:hover,.choose:hover,.round:hover{background:#dceadb}
+.switch button[aria-pressed=true],.choose[aria-pressed=true]{background:#225d4b;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.3vw,23px);margin-top:19px}
+article{border:1px solid #dedfcc;border-radius:22px;overflow:hidden;background:#fffcf6;box-shadow:0 6px 12px #253c2b04;display:flex;flex-direction:column}
+article.active{outline:3px solid #388063;outline-offset:1px}
+.visual{display:block;width:100%;position:relative;cursor:zoom-in;overflow:hidden;aspect-ratio:1.6;background:#eee7cf}
+.visual img{display:block;width:100%;height:auto}.visual .icon{position:absolute;top:11px;right:11px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fffef3ed;color:#294c3c}.icon svg{width:18px}.visual:hover .icon{background:#215d49;color:white}
+.cardbody{padding:14px clamp(12px,1.2vw,20px) 12px;flex:1}
+h2{font-size:clamp(17px,1.45vw,24px);line-height:1.22;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.badge{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;background:var(--pale);color:var(--ink);border-radius:50%;font-weight:750;font-size:17px}
+.blurb{margin-top:8px;line-height:1.42}.crop{width:100%;aspect-ratio:2.1;overflow:hidden;position:relative;display:block;background:#f0ecd8}
+.crop img{position:absolute;max-width:none;height:auto;pointer-events:none;user-select:none;display:block}
+.row{padding:12px 16px}.row span{color:#536e60;font-size:14px;font-weight:600}
+.choose{background:#e5efdf;color:#235a46}
+.foot{padding-top:15px;font-size:14px;flex-wrap:wrap}.foot strong{font-weight:600;color:#2d684e}
+dialog{background:#fffcf6;color:inherit;width:min(96vw,137dvh,1590px);padding:0;max-height:97dvh;border:0;border-radius:20px}dialog::backdrop{background:#14291fea}
+.controls{padding:10px 16px}.controls strong{font-size:18px}.nav{gap:9px}.round{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-size:24px;background:#e8eddc;line-height:1}
+#large{display:block;width:100%;touch-action:pan-y;cursor:grab;user-select:none}#large:active{cursor:grabbing}
+@media(min-width:1051px) and (max-height:835px){main{width:min(95%,164vh);padding-top:11px}.grid{margin-top:13px}.blurb{font-size:14px}.cardbody{padding:11px 12px}.row{padding:9px 13px}.foot{padding-top:11px}.intro{font-size:14px}h1{font-size:28px}.switch button{padding:8px 13px}}
+@media(max-width:1050px){header{flex-wrap:wrap;gap:10px}.grid{margin-top:12px}.row{padding:10px;flex-wrap:wrap;gap:7px}.blurb{font-size:14px}.cardbody{padding:10px}.switch button{padding:8px 13px}.choose{padding:8px 12px}.badge{width:25px;height:25px;font-size:15px}.row span{font-size:13px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:20px}main{max-width:570px}.switch{width:100%;justify-content:space-evenly}.switch button{padding:8px 10px}.controls{padding:9px}.controls strong{font-size:15px}.round{width:30px;height:30px}.nav{gap:5px}.controls .choose{font-size:12px;padding:7px 8px}article{border-radius:16px}.cardbody{padding:14px}.row{padding:12px 14px}h2{font-size:20px}}
+@media(max-width:415px){.switch button{padding:8px;font-size:13px}.controls{gap:5px}.controls strong{font-size:13px}}
+</style></head>
+<body><main>
+<header><div><div class="brand"><svg viewBox="0 0 32 27" aria-hidden="true"><path d="M11 12L9 25Q16 28 23 25L21 12" fill="#d2a35a"/><path d="M1 15C3 -4 28 -4 31 15Q16 20 1 15" fill="#dc6440"/><g fill="#fff5da"><circle cx="9" cy="10" r="2.5"/><circle cx="22" cy="8" r="3"/><circle cx="16" cy="4" r="1.7"/></g></svg>PETS &nbsp; / &nbsp; ЛЕСНАЯ СКАЗКА</div>
+<h1>Три домика Листочка</h1><p class="intro">Нажмите на пейзаж, чтобы открыть его крупно. Переключатель меняет фрагменты под эскизами.</p></div>
+<div class="switch" role="group" aria-label="Сравнить детали"><button>Листочек</button><button>Крыша</button><button>Вход</button><button>Огород</button></div></header>
+<section class="grid" id="cards" aria-label="Оформление мира"></section>
+<footer class="foot"><span>В крупном плане листайте стрелками или пальцем.</span><strong id="result" aria-live="polite">Superpowers · Локальные эскизы</strong></footer>
+</main>
+<dialog id="modal" aria-labelledby="name"><div class="controls"><div class="nav"><button id="prev" class="round" aria-label="Предыдущий эскиз">‹</button><button id="next" class="round" aria-label="Следующий эскиз">›</button><strong id="name"></strong></div><div class="nav"><button class="choose" id="approve"></button><button id="close" class="round" aria-label="Закрыть">×</button></div></div><img id="large" draggable="false" alt=""></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const art=[
+['A','Уютная лесная сказка','Тёплое дерево, клетчатые занавески и ромашки. От двери через мох тянется дорожка из плоских камней.','#e6efd3','#456232'],
+['B','Волшебный грибочек','Крыша закручивается в спираль. Витражи, арка из колокольчиков и фонарики светятся даже днём.','#f2e3f7','#78408a'],
+['C','Игрушечный домик','На фетровой шляпке нашиты кружочки. У ставен, яблок и лейки простые округлые формы, как у игрушек.','#fbe6cc','#994a27']];
+const details=[['Листочек у двери',481,580,687],['Силуэт шляпки',46,0,981],['Дверь и окошки',166,340,715],['Лейка и родник',785,518,800]];
+const src=i=>'/files/house-'+art[i][0]+'.png';
+const zoom='<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L21 21M7 10H13M10 7V13"/></svg></span>';
+let shown=0,chosen=-1;
+function mark(el,i){
+ el.setAttribute('aria-pressed',String(chosen===i));el.textContent=chosen===i?'✓ Выбрано':'Выбрать '+art[i][0];
+}
+function choose(i){
+ chosen=i;
+ document.querySelectorAll('article').forEach((el,j)=>{el.classList.toggle('active',i===j);mark(el.querySelector('.choose'),j)});
+ const [letter,name]=art[i];$('result').textContent='Ваш выбор — '+letter+' · '+name;
+ window.brainstorm.send({type:'choice',choice:letter,screen:'cottage',style:name});
+ if($('modal').open)$('modal').close();
+}
+function show(i){
+ shown=(i+3)%3;const [letter,name]=art[shown];
+ $('name').textContent=letter+' · '+name;$('large').src=src(shown);$('large').alt=name;mark($('approve'),shown);
+ if(!$('modal').open)$('modal').showModal()
+}
+art.forEach(([letter,title,desc,pale,ink],i)=>{
+ const card=document.createElement('article');
+ card.style.cssText='--pale:'+pale+';--ink:'+ink;
+ card.innerHTML='<button class="visual" aria-label="Увеличить '+title+'"><img src="'+src(i)+'" alt="'+title+'">'+zoom+'</button><div class="cardbody"><h2><span class="badge">'+letter+'</span>'+title+'</h2><p class="blurb">'+desc+'</p></div><div class="crop"><img id="part'+i+'" src="'+src(i)+'" alt=""></div><div class="row"><span id="label'+i+'"></span><button class="choose"></button></div>';
+ card.querySelector('.visual').onclick=()=>show(i);
+ const btn=card.querySelector('.choose');btn.onclick=()=>choose(i);mark(btn,i);$('cards').appendChild(card)
+});
+function compare(k){
+ const [title,x,y,w]=details[k];
+ document.querySelectorAll('.switch button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(k===i)));
+ art.forEach((v,i)=>{
+ $('part'+i).style.cssText='width:'+((i===0?1586:1585)*100/w)+'%;left:'+(-x*100/w)+'%;top:'+(-y*210/w)+'%';
+ $('label'+i).textContent=title
+ })
+}
+document.querySelectorAll('.switch button').forEach((btn,i)=>btn.onclick=()=>compare(i));
+$('prev').onclick=()=>show(shown-1);$('next').onclick=()=>show(shown+1);$('close').onclick=()=>$('modal').close();$('approve').onclick=()=>choose(shown);
+$('modal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(shown+1);if(e.key==='ArrowLeft')show(shown-1)});
+let down=null;
+$('large').onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;down=[e.clientX,e.clientY];$('large').setPointerCapture(e.pointerId)};
+$('large').onpointerup=e=>{if(!down||!e.isPrimary)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3)show(shown+(dx<0?1:-1))};
+$('large').onpointercancel=()=>down=null;
+compare(0)
+</script></body></html>
